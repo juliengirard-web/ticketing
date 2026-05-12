@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ticketing</title>
+<style>
+  :root {
+    --purple: #6a1b9a;
+    --purple-dark: #4a148c;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--white);
+    color: var(--purple-dark);
+    display: flex;
+    flex-direction: column;
+  }
+  h1 {
+    text-align: center;
+    color: var(--purple);
+    margin: 32px 0 24px;
+  }
+  .logo {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    height: 60px;
+    width: auto;
+  }
+  .tickets {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 0 16px;
+  }
+  .ticket-btn {
+    background: var(--white);
+    color: var(--purple-dark);
+    border: 2px solid var(--purple);
+    border-radius: 12px;
+    padding: 20px 24px;
+    min-width: 180px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    transition: background 0.15s, color 0.15s, transform 0.05s;
+  }
+  .ticket-btn:hover {
+    background: var(--purple);
+    color: var(--white);
+  }
+  .ticket-btn:hover svg { fill: var(--white); }
+  .ticket-btn:active { transform: scale(0.98); }
+  .ticket-btn svg {
+    width: 48px;
+    height: 48px;
+    fill: var(--purple);
+    transition: fill 0.15s;
+  }
+  .ticket-name { font-weight: 600; }
+  .ticket-price { font-size: 18px; font-weight: 700; }
+  .total-bar {
+    margin-top: auto;
+    background: var(--purple);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .pay-btn {
+    background: var(--white);
+    color: var(--purple);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.05s, background 0.15s;
+  }
+  .pay-btn:hover { background: #f0e6f6; }
+  .pay-btn:active { transform: scale(0.97); }
+</style>
+</head>
+<body>
+  <img src="arrive.png" alt="Arrive" class="logo">
+  <h1>Buy your ticket</h1>
+
+  <div class="tickets">
+    <button class="ticket-btn" data-price="1">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V8a2 2 0 0 1 2-2zm8 2v2h-2V8h2zm0 4v2h-2v-2h2zm0 4v2h-2v-2h2z"/></svg>
+      <span class="ticket-name">One-way ticket</span>
+      <span class="ticket-price">$1</span>
+    </button>
+
+    <button class="ticket-btn" data-price="5">
+      <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5zm7 3h5v5h-5v-5z"/></svg>
+      <span class="ticket-name">Day ticket</span>
+      <span class="ticket-price">$5</span>
+    </button>
+  </div>
+
+  <div class="total-bar">
+    <span>Total: $<span id="total">0</span></span>
+    <button class="pay-btn" onclick="window.location.href='payment.html'">Pay</button>
+  </div>
+
+  <script>
+    let total = 0;
+    const totalEl = document.getElementById('total');
+    document.querySelectorAll('.ticket-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        total += Number(btn.dataset.price);
+        totalEl.textContent = total;
+      });
+    });
+  </script>
+</body>
+</html>
